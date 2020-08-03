@@ -1,7 +1,22 @@
 ## Main
 
 ### after-parse-options
-After parse input user options.
+After parse input user options:
+
+- `DIR_PATH`
+- `PERIOD`
+- `TIME_MARKER`
+- `TMP_PATH`
+- `EXCLUDE_LIST`
+- `ENABLED_EXTENSIONS`
+- `HELP`
+- `SHOW_VERSION`
+- `NO_ASK`
+- `LESS`
+- `CHECK_ONLY`
+- `NEW_ONLY`
+- `DEBUG`
+- `UNLOCK`
 
 ### after-init-binary-paths
 After define `BINARY_PATHS` var. Default: `/bin /usr/bin /usr/local/bin`.
@@ -46,10 +61,41 @@ Listed file extensions are used for find images. You can add file extensions for
 After init all vars. You can modify early initialized vars.
 
 ### after-check-input-data
+After check input data. At this step, all data is filtered and brought to the desired form.
+
+Useful vars for change:
+
+- `DIR_PATH` (filtered)
+- `TMP_PATH` (filtered)
+- `FIND_INCLUDE`
+- `TIME_MARKER_FULL_PATH`
+- `TIME_MARKER_FULL_PATH_DIR`
+- `TIME_MARKER_FULL_PATH_NAME`
+- `TIME_MARKER_ISSET`
 
 ## Dependencies
 
 ### after-init-deps
+After init dependencies.
+
+Default values:
+```bash
+DEPS_DEBIAN="wget autoconf automake libtool make bc"
+DEPS_REDHAT="wget autoconf automake libtool make bc"
+DEPS_MACOS=""
+DEPS_DEBIAN_ARR[JPG]="jpegoptim libjpeg-progs"
+DEPS_REDHAT_ARR[JPG]="jpegoptim libjpeg*"
+DEPS_MACOS_ARR[JPG]="jpegoptim libjpeg"
+DEPS_DEBIAN_ARR[PNG]="pngcrush optipng advancecomp"
+DEPS_REDHAT_ARR[PNG]="pngcrush optipng advancecomp"
+DEPS_MACOS_ARR[PNG]="pngcrush optipng advancecomp jonof/kenutils/pngout"
+DEPS_DEBIAN_ARR[GIF]="gifsicle"
+DEPS_REDHAT_ARR[GIF]="gifsicle"
+DEPS_MACOS_ARR[GIF]="gifsicle"
+```
+
+This vars used for automatic install dependencies. You can modify main dependencies, add new dependencies for new image type or modify any.
+
 ### after-init-deps-vars
 After init dependencies vars.
 
@@ -65,6 +111,7 @@ MIN_VERSION_FREEBSD=10
 ```
 
 This vars used for automatic install dependencies.
+
 ### after-check-platform
 ### before-install-deps-linux
 ### before-install-deps-debian
