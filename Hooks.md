@@ -3,20 +3,20 @@
 ### after-parse-options
 After parse input user options:
 
-- `DIR_PATH`
-- `PERIOD`
-- `TIME_MARKER`
-- `TMP_PATH`
-- `EXCLUDE_LIST`
-- `ENABLED_EXTENSIONS`
-- `HELP`
-- `SHOW_VERSION`
-- `NO_ASK`
-- `LESS`
-- `CHECK_ONLY`
-- `NEW_ONLY`
-- `DEBUG`
-- `UNLOCK`
+- `DIR_PATH` - `-p|--path=` option (string, not isset by default)
+- `PERIOD` - `-t|--time=` option (string, `0` by default)
+- `TIME_MARKER` - `-m|--time-marker=` option (string, empty by default)
+- `TMP_PATH` - `-tmp|--tmp-path=` option (string, `/tmp` by default)
+- `EXCLUDE_LIST` - `-e|--exclude=` option (string, empty by default)
+- `ENABLED_EXTENSIONS` - `-ext|--extensions=` option (string, not isset by default)
+- `HELP` - `-h|--help` option (default: `0`, `1` for show help message)
+- `SHOW_VERSION` - `-v|--version` option (default: `0`, `1` for show version)
+- `NO_ASK` - `-q|--quiet` option (default: `0`, `1` for no ask)
+- `LESS` - `-l|--less` option (default: `0`, `1` for less output)
+- `CHECK_ONLY` - `-c|--check-only` option (default: `0`, `1` for check mode)
+- `NEW_ONLY` - `-n|--new-only` option (default: `0`, `1` for optimize only new images)
+- `DEBUG` - `-d|--debug` option (default: `0`, `1` for enable debug)
+- `UNLOCK` - `--unlock` option (default: `0`, `1` for unlock dir in lockfile)
 
 ### after-init-binary-paths
 After define `BINARY_PATHS` var. Default: `/bin /usr/bin /usr/local/bin`.
@@ -65,13 +65,13 @@ After check input data. At this step, all data is filtered and brought to the de
 
 Useful vars for change:
 
-- `DIR_PATH` (filtered)
-- `TMP_PATH` (filtered)
-- `FIND_INCLUDE`
-- `TIME_MARKER_FULL_PATH`
-- `TIME_MARKER_FULL_PATH_DIR`
-- `TIME_MARKER_FULL_PATH_NAME`
-- `TIME_MARKER_ISSET`
+- `DIR_PATH` - filtered working dir full path
+- `TMP_PATH` - filtered tmp full path
+- `FIND_INCLUDE` - custom options for find images
+- `TIME_MARKER_FULL_PATH` - time marker full path
+- `TIME_MARKER_FULL_PATH_DIR` - time marker dir full path
+- `TIME_MARKER_FULL_PATH_NAME` - time marker name
+- `TIME_MARKER_ISSET` - time marker exist (`0` - not exists, `1` - exist)
 
 ## Dependencies
 
@@ -117,12 +117,12 @@ After check OS platform.
 
 Vars:
 
-- `PLATFORM`
-- `PLATFORM_PKG`
-- `PLATFORM_DISTRIBUTION`
-- `PLATFORM_ARCH`
-- `PLATFORM_VERSION`
-- `PLATFORM_SUPPORT`
+- `PLATFORM` - OS platform
+- `PLATFORM_PKG` - OS package format
+- `PLATFORM_DISTRIBUTION` - OS distribution
+- `PLATFORM_ARCH` - OS architecture
+- `PLATFORM_VERSION` - OS version
+- `PLATFORM_SUPPORT` - support for automatic install dependencies (`0` - not supported, `1` - supported)
 
 ### before-install-deps-linux
 Before install dependencies on Linux dists.
@@ -223,6 +223,8 @@ After optimization inside loop for each image.
 ### total-info-before
 Before displaying information after optimization. Useful for display your own info from custom extensions with new functionality.
 
+Useful vars:
+
 - `INPUT` - total input images size in bytes
 - `OUTPUT` - total output images size in bytes
 - `SAVED_SIZE` - saved images size in bytes
@@ -232,6 +234,8 @@ Before displaying information after optimization. Useful for display your own in
 ### total-info-time-before
 Before displaying information after optimization. Useful for display your own info from custom extensions with new functionality.
 
+Useful vars:
+
 - `INPUT` - total input images size in bytes
 - `OUTPUT` - total output images size in bytes
 - `SAVED_SIZE` - saved images size in bytes
@@ -240,6 +244,8 @@ Before displaying information after optimization. Useful for display your own in
 
 ### total-info-time-before
 Before displaying optimization time. Useful for display your own info from custom extensions with new functionality.
+
+Useful vars:
 
 - `INPUT` - total input images size in bytes
 - `OUTPUT` - total output images size in bytes
