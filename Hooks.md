@@ -1,16 +1,70 @@
 ## Main
 
 ### after-parse-options
+After parse input user options.
+
 ### after-init-binary-paths
+After define `BINARY_PATHS` var. Default: `/bin /usr/bin /usr/local/bin`.
+
 ### after-init-image-types
+After define image types array (`IMG_TYPES_ARR`).
+
+Default values:
+```bash
+IMG_TYPES_ARR[JPG]="JPG"
+IMG_TYPES_ARR[PNG]="PNG"
+IMG_TYPES_ARR[GIF]="GIF"
+```
+
+Values of this array are further used to check utilities, install dependencies, and search for images by file extension. You can add new type or delete any.
+
 ### after-init-tools
+After define array with optimizing tools (`TOOLS`).
+
+Default values:
+```bash
+TOOLS[JPG]="jpegoptim jpegtran djpeg cjpeg"
+TOOLS[PNG]="pngcrush optipng pngout advpng"
+TOOLS[GIF]="gifsicle"
+```
+
+Listed utilities are checked for exist. You can add tools for new type or modify any.
+
 ### after-init-img-ext
+After init images file extensions.
+
+Default values:
+```bash
+FIND_EXT_ARR[JPG]='JPG JPEG jpg jpeg'
+FIND_EXT_ARR[PNG]='PNG png'
+FIND_EXT_ARR[GIF]='GIF gif'
+```
+
+Listed file extensions are used for find images. You can add file extensions for new type or modify any.
+
 ### after-init-vars
+After init all vars. You can modify early initialized vars.
+
 ### after-check-input-data
 
 ## Dependencies
 
 ### after-init-deps
+### after-init-deps-vars
+After init dependencies vars.
+
+Default vars values:
+```bash
+MIN_VERSION_DEBIAN=7
+MIN_VERSION_UBUNTU=14
+MIN_VERSION_FEDORA=24
+MIN_VERSION_RHEL=6
+MIN_VERSION_CENTOS=6
+MIN_VERSION_MACOS=10
+MIN_VERSION_FREEBSD=10
+```
+
+This vars used for automatic install dependencies.
 ### after-check-platform
 ### before-install-deps-linux
 ### before-install-deps-debian
