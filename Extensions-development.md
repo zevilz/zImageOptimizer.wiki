@@ -21,3 +21,14 @@ Extension name must contain only numbers, upper and lower case characters, dash 
 
 ## Hooks
 
+You can use any hook from the script. Extensions are connected with the includeExtensions function. The name of the hook is passed to it.
+
+Example:
+```bash
+# Hook: after-init-vars
+includeExtensions after-init-vars
+```
+
+You can also add hooks to your extensions to connect other extensions to them. Extension names should not contain spaces or special characters. It is recommended to use lowercase characters and dashes for better readability.
+
+You can see full list of hooks [here](https://github.com/zevilz/zImageOptimizer/wiki/Hooks).
