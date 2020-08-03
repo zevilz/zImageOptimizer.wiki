@@ -32,3 +32,20 @@ includeExtensions after-init-vars
 You can also add hooks to your extensions to connect other extensions to them. Extension names should not contain spaces or special characters. It is recommended to use lowercase characters and dashes for better readability.
 
 You can see full list of hooks [here](https://github.com/zevilz/zImageOptimizer/wiki/Hooks).
+
+## Example
+
+We want to completely remove gif support. Image types are defined in the `IMG_TYPES_ARR` array, the values of which are further used to check utilities, install dependencies, and search for images by file extension. We just need to remove the array element with the GIF key after definition `IMG_TYPES_ARR` array. We need use hook `after-init-image-types` or other next. Below is an example of our simple extension:
+
+```bash
+# Extension: disable_gif
+# Hook: after-init-image-types
+
+unset IMG_TYPES_ARR[GIF]
+```
+
+Now we can using this extension:
+
+```bash
+bash zImageOptimizer.sh -p /path/to/files -ext disable_gif
+```
