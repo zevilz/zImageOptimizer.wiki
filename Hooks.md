@@ -196,6 +196,7 @@ Useful vars:
 - `OPTIMIZE_PNG` - optimize current PNG image (default: 1, set 0 to disable build-in optimization)
 - `OPTIMIZE_GIF` - optimize current GIF image (default: 1, set 0 to disable build-in optimization)
 - `RESTORE_IMAGE_CHECK` - compare old and new sizes for restore from backup if new is bigger (default: 1, set 0 to disable check)
+- `BACKUP` - images backup/restore functionality (default: 1, set 0 to disable)
 
 ### optim-jpg-before
 Before build-in JPG image optimization.
